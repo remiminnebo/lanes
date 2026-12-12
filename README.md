@@ -6,7 +6,7 @@ Needs macOS 14.4 or later on Apple silicon (built and tested on macOS 27). Websi
 
 ## Download
 
-Get `Lanes.zip` from the [latest release](https://github.com/remiminnebo/lanes/releases/latest), unzip it and move Lanes into Applications. The app isn't notarized by Apple yet, so macOS stops it the first time: click **Open Anyway** in System Settings > Privacy & Security, then open it again.
+Get `Lanes.dmg` from the [latest release](https://github.com/remiminnebo/lanes/releases/latest), open it and drag Lanes into Applications. It's signed with a Developer ID and notarized by Apple.
 
 ## Build and run
 

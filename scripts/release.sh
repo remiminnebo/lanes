@@ -48,12 +48,12 @@ codesign --verify --strict --verbose=2 "$APP"
 [[ $(codesign -dv "$APP" 2>&1 | sed -n 's/^TeamIdentifier=//p') == "$TEAM_ID" ]] || { echo "Wrong team in signature."; exit 1; }
 
 notarize() {   # notarize <file>: submit, wait, and stop with Apple's log if it isn't accepted
-  local result id status
+  local result id state
   result=$(xcrun notarytool submit "$1" --keychain-profile "$PROFILE" --wait --output-format json)
   id=$(print -r -- "$result" | /usr/bin/python3 -c 'import sys, json; print(json.load(sys.stdin)["id"])')
-  status=$(print -r -- "$result" | /usr/bin/python3 -c 'import sys, json; print(json.load(sys.stdin)["status"])')
-  echo "Notarization $id: $status"
-  if [[ $status != Accepted ]]; then
+  state=$(print -r -- "$result" | /usr/bin/python3 -c 'import sys, json; print(json.load(sys.stdin)["status"])')
+  echo "Notarization $id: $state"
+  if [[ $state != Accepted ]]; then
     xcrun notarytool log "$id" --keychain-profile "$PROFILE"
     exit 1
   fi
