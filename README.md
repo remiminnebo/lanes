@@ -87,6 +87,12 @@ defaults write app.lanes.Lanes diagnostics -bool true
 
 Every 2 seconds, each route logs how many IO cycles have run, its loudest sample, and each target device's sample rate. When a route starts, it logs each device's reported delay and how far ahead the aggregate writes. A headset that drops to 16 or 24 kHz has switched to call mode. `open build/Lanes.app --args --window` shows the panel in a normal window.
 
+## Releasing
+
+`scripts/release.sh` makes a signed, notarized and stapled `build/release/Lanes-<version>.dmg`, the way the Flock app ships: a Developer ID signature with the hardened runtime, the app notarized and stapled, then the DMG signed, notarized and stapled, and Gatekeeper checks on both. `--publish` also tags the version and creates the GitHub release. The version comes from `Resources/Info.plist`.
+
+It needs the Developer ID Application certificate in the login keychain and notary credentials saved once with `xcrun notarytool store-credentials minnebo-notary --apple-id <apple id> --team-id PVCW4PP6LW`. The DMG window is laid out through Finder, so the first run asks for permission to control Finder. The icon and the DMG background are drawn by `Resources/icon/make-icon.sh` and `scripts/dmg/draw-background.swift`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). The website lives in `site/`.
