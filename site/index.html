@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanes: each app to its own speaker</title>
+  <meta name="description" content="Lanes is a free, open-source menu bar app for Mac that sends each app's sound to its own speaker or headphones.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lanes.minnebo.ai/">
+  <meta property="og:title" content="Lanes: each app to its own speaker">
+  <meta property="og:description" content="A free, open-source menu bar app for Mac. YouTube on the speaker, Music in your headphones, everything else on the MacBook, all at once.">
+  <meta property="og:image" content="https://lanes.minnebo.ai/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#E3E4E6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="mark"><img src="favicon.svg" width="22" height="22" alt="">Lanes</span>
+    <a class="top-link" href="https://github.com/remiminnebo/lanes">GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Each app to its own speaker.</h1>
+      <div class="intro">
+        <p class="lede">Lanes is a free menu bar app for Mac. Play YouTube on the living room speaker, Music in your headphones and everything else on the MacBook, all at the same time.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/remiminnebo/lanes/releases/latest/download/Lanes.zip">Download for Mac</a>
+          <a class="button" href="https://github.com/remiminnebo/lanes">Source on GitHub</a>
+        </div>
+        <p class="fine">macOS 14.4 or later on Apple silicon. Free and open source under the MIT license.</p>
+      </div>
+
+      <!-- The page's one moving part: each lane is a stereo LED meter running from an app to its speaker. -->
+      <div class="console" role="img" aria-label="Three lanes playing at once: YouTube in Chrome on a Bluetooth speaker, Music on headphones, and everything else on the MacBook speakers.">
+        <div class="lane lane-a">
+          <span class="src">YouTube in Chrome</span>
+          <span class="meter"><i><b></b></i><i><b></b></i></span>
+          <span class="dst">Bluetooth speaker</span>
+        </div>
+        <div class="lane lane-b">
+          <span class="src">Music</span>
+          <span class="meter"><i><b></b></i><i><b></b></i></span>
+          <span class="dst">Headphones</span>
+        </div>
+        <div class="lane lane-c">
+          <span class="src">Everything else</span>
+          <span class="meter"><i><b></b></i><i><b></b></i></span>
+          <span class="dst">MacBook speakers</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <figure class="shot">
+        <img src="img/panel.jpg" width="366" height="589" alt="The Lanes panel. Google Chrome and MacBook Voice are set to All outputs, Speaker Voice plays on the ACTON III, and the Outputs section shows a fader and lit LED meter for the MacBook speakers and for the ACTON III.">
+      </figure>
+      <div class="copy">
+        <h2>Pick a speaker next to any app.</h2>
+        <h3>Every app that's playing shows up</h3>
+        <p>Choose a speaker in its menu and its sound moves there, and only there. Apps without a lane keep playing on the system output.</p>
+        <h3>All outputs</h3>
+        <p>Plays one app on every speaker and pair of headphones at once. Lanes lines up the Bluetooth delay so they stay in sync.</p>
+        <h3>Routes are remembered</h3>
+        <p>Turn off the speaker or quit the app, and the lane comes back when they do.</p>
+      </div>
+    </section>
+
+    <section class="desk">
+      <div class="copy">
+        <h2>A small mixing desk for your speakers.</h2>
+        <p>Each output gets a fader, a mute key and a stereo LED meter: green up to −18&nbsp;dB, amber to −6, red above. The fader is the device's own volume, so it moves with your volume keys too.</p>
+      </div>
+      <figure class="strip">
+        <img src="img/strip.jpg" width="356" height="96" alt="The ACTON III output strip: volume at −20.1 dB, a mute key, a stereo LED meter lit up to about −10 dB, and a fader.">
+      </figure>
+    </section>
+
+    <section class="notes">
+      <h2>Good to know.</h2>
+      <div class="note-grid">
+        <div>
+          <h3>Per app, not per tab</h3>
+          <p>macOS hands out sound per app, so all of Chrome's tabs share one lane. To split YouTube from other web audio, play it in a second browser.</p>
+        </div>
+        <div>
+          <h3>Video on Bluetooth</h3>
+          <p>A Bluetooth speaker plays about a fifth of a second late, and a browser in a lane can't allow for that. Make your video speaker the system output and give the other apps their lanes.</p>
+        </div>
+        <div>
+          <h3>One permission</h3>
+          <p>Lanes asks for System Audio Recording, the macOS permission for hearing other apps' sound. It uses it to send that sound to another speaker. Nothing is saved.</p>
+        </div>
+        <div>
+          <h3>Not notarized yet</h3>
+          <p>The first time you open the download, macOS stops it. Click Open Anyway in System Settings, Privacy &amp; Security, then open Lanes again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="build">
+      <h2>Build it yourself.</h2>
+      <pre><code>git clone https://github.com/remiminnebo/lanes
+cd lanes
+./build.sh
+open build/Lanes.app</code></pre>
+      <p>Needs only the Xcode Command Line Tools (<code>xcode-select --install</code>).</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made by <a href="https://remi.minnebo.ai">Remi Minnebo</a>. Free and open source under the <a href="https://github.com/remiminnebo/lanes/blob/main/LICENSE">MIT license</a>.</p>
+  </footer>
+</body>
+</html>

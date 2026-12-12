@@ -2,7 +2,11 @@
 
 A menu bar app for macOS that sends each app's sound to its own output. For example, YouTube in Chrome can play on one pair of Bluetooth headphones while Music or Safari plays on a Bluetooth speaker. An app can also play on **all outputs** at once. Any app you don't route keeps playing on the system output.
 
-Needs macOS 14.4 or later (built and tested on macOS 27).
+Needs macOS 14.4 or later on Apple silicon (built and tested on macOS 27). Website: [lanes.minnebo.ai](https://lanes.minnebo.ai).
+
+## Download
+
+Get `Lanes.zip` from the [latest release](https://github.com/remiminnebo/lanes/releases/latest), unzip it and move Lanes into Applications. The app isn't notarized by Apple yet, so macOS stops it the first time: click **Open Anyway** in System Settings > Privacy & Security, then open it again.
 
 ## Build and run
 
@@ -82,3 +86,7 @@ defaults write app.lanes.Lanes diagnostics -bool true
 ```
 
 Every 2 seconds, each route logs how many IO cycles have run, its loudest sample, and each target device's sample rate. When a route starts, it logs each device's reported delay and how far ahead the aggregate writes. A headset that drops to 16 or 24 kHz has switched to call mode. `open build/Lanes.app --args --window` shows the panel in a normal window.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The website lives in `site/`.

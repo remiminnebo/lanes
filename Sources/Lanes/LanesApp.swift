@@ -231,7 +231,7 @@ struct Panel: View {
         case (nil, _):
             Text(playing ? "Playing on system output" : "Follows system output")
         case (Router.allOutputs?, .routing(_, let outputs)?):
-            Text(outputs == 1 ? "On 1 output" : playing ? "On \(outputs) outputs, in sync" : "Ready · \(outputs) outputs")
+            Text(outputs == 1 ? "On 1 output" : playing ? "\(outputs) outputs, in sync" : "Ready · \(outputs) outputs")
         case (_, .routing?):
             if Browsers.contains(entry.bundleID) {
                 HStack(spacing: 4) {
