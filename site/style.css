@@ -319,10 +319,7 @@ pre {
   .panel, .desk { grid-template-columns: 1fr; row-gap: 48px; }
   .shot { justify-self: center; }
   .desk .strip { justify-self: start; }
-}
-
-@media (max-width: 640px) {
-  html { font-size: 17px; }
+  /* Stack each lane: app and speaker on one line, the meter full width below. */
   .lane {
     grid-template-columns: 1fr auto;
     grid-template-areas: "src dst" "meter meter";
@@ -332,6 +329,10 @@ pre {
   .src { grid-area: src; }
   .dst { grid-area: dst; }
   .meter { grid-area: meter; }
+}
+
+@media (max-width: 640px) {
+  html { font-size: 17px; }
   .src, .dst { font-size: 16px; }
   .note-grid { grid-template-columns: 1fr; }
   .strip { padding: 16px; }
