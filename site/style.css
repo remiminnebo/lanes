@@ -7,7 +7,7 @@
   --alu: #E3E4E6;            /* page: the faceplate */
   --ink: #000;
   --ink-2: rgb(0 0 0 / .68); /* body text, reads as graphite on the aluminium */
-  --ink-3: rgb(0 0 0 / .5);
+  --ink-3: rgb(0 0 0 / .62); /* small print: about 5.8:1 on the aluminium */
   --console: #0B0D0E;        /* the app's meter panel */
   --window: #33353A;         /* the app's panel window, behind the screenshots */
   --led-g: #40E073;          /* LED.green in Console.swift */
